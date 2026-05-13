@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Softnoesis - Leading WordPress & AI Development Company</title>
+
+    <!-- External Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ogl@1.0.1/dist/ogl.umd.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#136995',
+                            dark: '#0e4f72',
+                            bg: '#f4f8fb',
+                            text: '#1a1a1a',
+                            muted: '#5a6a7a',
+                            border: '#d0dde8',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Geist', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-brand-bg">
+
+    <!-- Main Brand Header -->
+    <header class="sticky top-0 z-50 w-full bg-brand-bg/80 backdrop-blur-md border-b border-[var(--ts-border)]">
+        <!-- Relative Container for Mega Menus -->
+        <div
+            class="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 md:px-16 lg:px-24 xl:px-32">
+
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-10">
+                <a href="/" class="shrink-0 transition-opacity hover:opacity-90">
+                    <img src="https://www.softnoesis.com/images/logo.webp" alt="Softnoesis Logo" width="265" height="58"
+                        class="h-auto w-44 md:w-56">
+                </a>
+
+                <!-- Desktop Mega Navigation -->
+                <nav class="hidden xl:block">
+                    <ul class="flex items-center gap-x-8 text-sm font-medium">
+
+                        <!-- Services Mega Menu -->
+                        <li class="group">
+                            <button
+                                class="flex items-center gap-1.5 py-8 text-[var(--ts-text)] transition-colors hover:text-[var(--ts-primary)] outline-none">
+                                Services
+                                <svg class="h-3.5 w-3.5 transition-transform group-hover:rotate-180" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <!-- Full-Width Mega Menu -->
+                            <div
+                                class="invisible absolute left-0 right-0 top-full mt-0 w-full scale-[0.98] opacity-0 transition-all duration-200 group-hover:visible group-hover:scale-100 group-hover:opacity-100">
+                                <div
+                                    class="mx-auto mt-1 max-w-[1300px] rounded-2xl border border-[var(--ts-border)] bg-white p-10 brand-shadow">
+                                    <div class="grid grid-cols-4 gap-x-12">
+                                        <!-- AI -->
+                                        <div class="space-y-5">
+                                            <div class="space-y-1">
+                                                <h4 class="text-sm font-bold text-[var(--ts-text)]">AI Development</h4>
+                                                <div class="h-0.5 w-8 bg-[var(--ts-primary)]"></div>
+                                            </div>
+                                            <ul class="space-y-3">
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">RAG
+                                                        Development</a></li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">ChatBoat
+                                                        Development</a></li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">Machine
+                                                        Learning Development</a></li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">Generative
+                                                        AI Development</a></li>
+                                            </ul>
+                                        </div>
+                                        <!-- Mobile -->
+                                        <div class="space-y-5">
+                                            <div class="space-y-1">
+                                                <h4 class="text-sm font-bold text-[var(--ts-text)]">Mobile App
+                                                    Development</h4>
+                                                <div class="h-0.5 w-8 bg-[var(--ts-primary)]"></div>
+                                            </div>
+                                            <ul class="space-y-3">
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">iOS
+                                                        App Development</a></li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">Android
+                                                        App Development</a></li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">Flutter
+                                                        App Development</a></li>
+                                            </ul>
+                                        </div>
+                                        <!-- Web -->
+                                        <div class="space-y-5">
+                                            <div class="space-y-1">
+                                                <h4 class="text-sm font-bold text-[var(--ts-text)]">Web Development</h4>
+                                                <div class="h-0.5 w-8 bg-[var(--ts-primary)]"></div>
+                                            </div>
+                                            <ul class="space-y-2.5 max-h-[300px] overflow-y-auto mega-scroll pr-4">
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">PHP
+                                                        Development</a></li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">Wordpress
+                                                        Development</a></li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">Magento
+                                                        Development</a></li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">Angular
+                                                        Development</a></li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text(--ts-primary)] transition-colors">WooCommerce
+                                                        Development</a></li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">Ecommerce
+                                                        Development</a></li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">Node.js
+                                                        Development</a></li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">CodeIgniter
+                                                        Development</a></li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">React.js
+                                                        Development</a></li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">Cross
+                                                        Platform Development</a></li>
+                                            </ul>
+                                        </div>
+                                        <!-- Marketing -->
+                                        <div class="space-y-5">
+                                            <div class="space-y-1">
+                                                <h4 class="text-sm font-bold text-[var(--ts-text)]">Digital Marketing
+                                                </h4>
+                                                <div class="h-0.5 w-8 bg-[var(--ts-primary)]"></div>
+                                            </div>
+                                            <ul class="space-y-3">
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">SEO</a>
+                                                </li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">SMO</a>
+                                                </li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">SEM</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- Hire Resources -->
+                        <li class="group">
+                            <button
+                                class="flex items-center gap-1.5 py-8 text-[var(--ts-text)] transition-colors hover:text-[var(--ts-primary)] outline-none">
+                                Hire Resources
+                                <svg class="h-3.5 w-3.5 transition-transform group-hover:rotate-180" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div
+                                class="invisible absolute left-0 right-0 top-full mt-0 w-full scale-[0.98] opacity-0 transition-all duration-200 group-hover:visible group-hover:scale-100 group-hover:opacity-100">
+                                <div
+                                    class="mx-auto mt-1 max-w-[800px] rounded-2xl border border-[var(--ts-border)] bg-white p-8 brand-shadow">
+                                    <div class="grid grid-cols-3 gap-8">
+                                        <div class="space-y-4">
+                                            <h4
+                                                class="text-[13px] font-bold text-[var(--ts-text)] border-b border-[var(--ts-bg)] pb-2">
+                                                Hire Mobile</h4>
+                                            <ul class="space-y-2">
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">Hire
+                                                        iOS App Developer</a></li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">Hire
+                                                        Android App Developer</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="space-y-4">
+                                            <h4
+                                                class="text-[13px] font-bold text-[var(--ts-text)] border-b border-[var(--ts-bg)] pb-2">
+                                                Hire Web</h4>
+                                            <ul class="space-y-2">
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">Hire
+                                                        Wordpress Developer</a></li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">Hire
+                                                        Magento Developer</a></li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">Hire
+                                                        Angular Developer</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="space-y-4">
+                                            <h4
+                                                class="text-[13px] font-bold text-[var(--ts-text)] border-b border-[var(--ts-bg)] pb-2">
+                                                Marketing</h4>
+                                            <ul class="space-y-2">
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">Hire
+                                                        SEO Expert</a></li>
+                                                <li><a href="#"
+                                                        class="text-[13px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] transition-colors">Hire
+                                                        PPC Expert</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- Industry Dropdown -->
+                        <li class="group relative">
+                            <button
+                                class="flex items-center gap-1.5 py-8 text-[var(--ts-text)] transition-colors hover:text-[var(--ts-primary)] outline-none">
+                                Industry
+                                <svg class="h-3.5 w-3.5 transition-transform group-hover:rotate-180" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div
+                                class="invisible absolute top-full left-1/2 mt-1 w-64 -translate-x-1/2 scale-95 opacity-0 transition-all duration-200 group-hover:visible group-hover:scale-100 group-hover:opacity-100">
+                                <div class="rounded-2xl border border-[var(--ts-border)] bg-white p-6 brand-shadow">
+                                    <h4
+                                        class="text-[13px] font-bold text-[var(--ts-text)] border-b border-[var(--ts-bg)] pb-3 mb-4 text-center">
+                                        Industry We Serve</h4>
+                                    <ul class="space-y-3">
+                                        <li><a href="#"
+                                                class="block text-[14px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] hover:bg-[var(--ts-bg)] px-3 py-1.5 rounded-lg transition-all">Restaurant</a>
+                                        </li>
+                                        <li><a href="#"
+                                                class="block text-[14px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] hover:bg-[var(--ts-bg)] px-3 py-1.5 rounded-lg transition-all">Logistics</a>
+                                        </li>
+                                        <li><a href="#"
+                                                class="block text-[14px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] hover:bg-[var(--ts-bg)] px-3 py-1.5 rounded-lg transition-all">E-Commerce</a>
+                                        </li>
+                                        <li><a href="#"
+                                                class="block text-[14px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] hover:bg-[var(--ts-bg)] px-3 py-1.5 rounded-lg transition-all">Dating</a>
+                                        </li>
+                                        <li><a href="#"
+                                                class="block text-[14px] text-[var(--ts-text-muted)] hover:text-[var(--ts-primary)] hover:bg-[var(--ts-bg)] px-3 py-1.5 rounded-lg transition-all">Fitness</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li><a href="/portfolio"
+                                class="text-[var(--ts-text)] transition-colors hover:text-[var(--ts-primary)]">Portfolio</a>
+                        </li>
+                        <li><a href="/case-study"
+                                class="text-[var(--ts-text)] transition-colors hover:text-[var(--ts-primary)]">Case
+                                Study</a></li>
+                        <li><a href="/careers"
+                                class="text-[var(--ts-text)] transition-colors hover:text-[var(--ts-primary)]">Careers</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- CTA Actions -->
+            <div class="flex items-center gap-6">
+                <a href="/lets-work-together"
+                    class="hidden md:flex items-center gap-3 cta-gradient text-white hover:opacity-90 text-sm font-medium pl-6 pr-2 py-2 rounded-full transition-all active:scale-95 shadow-lg shadow-[rgba(19,105,149,0.2)]">
+                    let's work together
+                    <span class="w-8 h-8 rounded-full bg-white flex items-center justify-center">
+                        <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M.6 4.602h10m-4-4 4 4-4 4" stroke="var(--ts-primary)" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- Mobile Toggle -->
+                <button onclick="toggleMenu()" class="xl:hidden flex flex-col gap-1.5 p-2 outline-none">
+                    <span id="bar1"
+                        class="block w-6 h-0.5 bg-[var(--ts-text)] transition-transform origin-center"></span>
+                    <span id="bar2" class="block w-6 h-0.5 bg-[var(--ts-text)] transition-opacity"></span>
+                    <span id="bar3"
+                        class="block w-6 h-0.5 bg-[var(--ts-text)] transition-transform origin-center"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu"
+            class="hidden absolute top-full left-0 w-full bg-white border-t border-[var(--ts-border)] flex-col p-8 gap-6 xl:hidden z-50 shadow-2xl max-h-[80vh] overflow-y-auto mega-scroll">
+            <nav class="flex flex-col gap-8">
+                <button class="text-lg font-bold text-[var(--ts-text)] text-left">Services</button>
+                <button class="text-lg font-bold text-[var(--ts-text)] text-left">Hire Resources</button>
+                <button class="text-lg font-bold text-[var(--ts-text)] text-left">Industry</button>
+                <a href="/portfolio" class="text-lg font-bold text-[var(--ts-text)]">Portfolio</a>
+                <a href="/case-study" class="text-lg font-bold text-[var(--ts-text)]">Case Study</a>
+                <a href="/careers" class="text-lg font-bold text-[var(--ts-text)]">Careers</a>
+                <a href="/lets-work-together"
+                    class="flex items-center justify-center gap-3 cta-gradient text-white text-sm font-medium py-4 rounded-full mt-4 shadow-lg shadow-[rgba(19,105,149,0.2)]">
+                    let's work together
+                    <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M.6 4.602h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section
+            class="relative pt-20 pb-24 lg:pt-32 lg:pb-32 px-4 sm:px-6 lg:px-8 overflow-hidden flex flex-col items-center text-center">
+            <!-- Specular Band Canvas Container -->
+            <div id="specular-band-container" class="absolute inset-0 -z-10 opacity-60"></div>
+
+            <!-- Aurora Blobs (Fallback/Enhancement) -->
+            <div class="absolute inset-0 -z-20 overflow-hidden pointer-events-none">
+                <div class="aurora-blob blob-1"></div>
+                <div class="aurora-blob blob-2"></div>
+                <div class="aurora-blob blob-3"></div>
+            </div>
+
+            <div class="absolute inset-0 -z-30 bg-white"></div>
+
+            <div
+                class="inline-flex items-center gap-2 p-1 pr-4 rounded-full bg-white text-brand text-sm font-medium mb-8 border border-brand-border hover:bg-brand-bg transition-colors cursor-pointer shadow-sm">
+                <span class="bg-brand-bg px-3 py-1 rounded-full flex items-center gap-1.5 text-brand-dark">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    Custom Solutions
+                </span>
+                <span>Premium Quality Guaranteed</span>
+            </div>
+
+            <h1
+                class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-brand-text tracking-tight mb-6 max-w-5xl mx-auto leading-[1.15]">
+                Your Trusted WordPress <br class="hidden lg:block" />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand to-brand-dark">Development
+                    Company in India</span>
+            </h1>
+
+            <p class="text-lg md:text-xl text-brand-muted max-w-4xl mx-auto mb-10 leading-relaxed">
+                Softnoesis delivers high-end custom WordPress development services including website development,
+                performance optimization, API integration, and seamless migration. Fast, Scalable & Built to Grow.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+                <a href="/contact"
+                    class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-brand rounded-lg hover:bg-brand-dark transition-all duration-200 shadow-brand hover:shadow-brand-hover hover:-translate-y-0.5">
+                    Start Your Project
+                </a>
+            </div>
+
+            <div
+                class="grid grid-cols-2 md:flex md:flex-row justify-center items-center gap-8 md:gap-16 pt-10 md:pt-12 border-t border-brand-border w-full max-w-3xl mx-auto">
+                <div class="flex flex-col items-center justify-center">
+                    <span class="text-4xl md:text-5xl font-extrabold text-brand-text mb-2">12+</span>
+                    <span
+                        class="text-xs sm:text-sm font-semibold text-brand-muted uppercase tracking-wider text-center">Years
+                        Experience</span>
+                </div>
+                <div class="hidden md:block w-px h-14 bg-brand-border"></div>
+                <div class="flex flex-col items-center justify-center">
+                    <span class="text-4xl md:text-5xl font-extrabold text-brand-text mb-2">500+</span>
+                    <span
+                        class="text-xs sm:text-sm font-semibold text-brand-muted uppercase tracking-wider text-center">Satisfied
+                        Clients</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section (Full Content) -->
+        <section class="py-24 px-6 md:px-16 lg:px-24 bg-white">
+            <div class="max-w-[1440px] mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-20">
+                    <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-brand-text mb-6 tracking-tight">
+                        Our WordPress <span class="text-brand">Services</span>
+                    </h2>
+                    <p class="text-lg md:text-xl text-brand-muted leading-relaxed">
+                        High-performance solutions focused on usability and scalability for startups and enterprise.
+                    </p>
+                </div>
+
+                <div id="service-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- 1. Custom Development -->
+                    <div class="service-card">
+                        <div class="spotlight"></div>
+                        <div class="icon-container"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                            </svg></div>
+                        <h3 class="card-title">Custom Development</h3>
+                        <p class="card-description">WordPress websites built from scratch based on your goals, ensuring
+                            clean navigation and scalability.</p>
+                    </div>
+                    <!-- 2. Theme Customization -->
+                    <div class="service-card">
+                        <div class="spotlight"></div>
+                        <div class="icon-container"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343" />
+                            </svg></div>
+                        <h3 class="card-title">Theme Customization</h3>
+                        <p class="card-description">Clean, lightweight designs aligned with your brand, avoiding
+                            pre-built theme bloat for performance.</p>
+                    </div>
+                    <!-- 3. Website Redesign -->
+                    <div class="service-card">
+                        <div class="spotlight"></div>
+                        <div class="icon-container"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0" />
+                            </svg></div>
+                        <h3 class="card-title">Website Redesign</h3>
+                        <p class="card-description">Modern UX/UI and responsive design to create a smooth, AI-ready
+                            experience for better engagement.</p>
+                    </div>
+                    <!-- 4. Security & SEO -->
+                    <div class="service-card">
+                        <div class="spotlight"></div>
+                        <div class="icon-container"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04" />
+                            </svg></div>
+                        <h3 class="card-title">Security & SEO</h3>
+                        <p class="card-description">Essential security and structured SEO practices implemented during
+                            development for long-term stability.</p>
+                    </div>
+                    <!-- 5. Custom Plugins -->
+                    <div class="service-card">
+                        <div class="spotlight"></div>
+                        <div class="icon-container"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4" />
+                            </svg></div>
+                        <h3 class="card-title">Custom Plugins</h3>
+                        <p class="card-description">Tailored features without the bloat, giving you precise control
+                            while keeping your site stable.</p>
+                    </div>
+                    <!-- 6. API Integration -->
+                    <div class="service-card">
+                        <div class="spotlight"></div>
+                        <div class="icon-container"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                            </svg></div>
+                        <h3 class="card-title">API Integration</h3>
+                        <p class="card-description">Smooth data exchange between CRM, payments, and automation tools for
+                            streamlined operations.</p>
+                    </div>
+                    <!-- 7. WooCommerce -->
+                    <div class="service-card">
+                        <div class="spotlight"></div>
+                        <div class="icon-container"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                            </svg></div>
+                        <h3 class="card-title">WooCommerce</h3>
+                        <p class="card-description">Conversion-focused online stores with optimized checkout UX to
+                            browse easily and buy faster.</p>
+                    </div>
+                    <!-- 8. Speed Optimization -->
+                    <div class="service-card">
+                        <div class="spotlight"></div>
+                        <div class="icon-container"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg></div>
+                        <h3 class="card-title">Speed Optimization</h3>
+                        <p class="card-description">Core Web Vitals improvement and server-level enhancements for
+                            lightning-fast loading.</p>
+                    </div>
+                    <!-- 9. Safe Migration -->
+                    <div class="service-card">
+                        <div class="spotlight"></div>
+                        <div class="icon-container"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414" />
+                            </svg></div>
+                        <h3 class="card-title">Safe Migration</h3>
+                        <p class="card-description">Zero data loss migration from Wix, Webflow, or Joomla with
+                            maintained SEO performance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-wrapper noise-overlay bg-brand-bg/20">
+            <div class="bg-accent-blob"></div>
+            <div class="cta-content" id="cta-animate-target">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand/5 border border-brand/10 text-brand text-xs font-bold tracking-widest uppercase mb-8">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand animate-pulse"></span>
+                    Ready to scale?
+                </div>
+                <h2 class="cta-heading">
+                    Still missing out while <br> competitors <span class="text-brand">grow online?</span>
+                </h2>
+                <p class="cta-subtext">
+                    Get a WordPress website that helps you stand out and compete. Let's build something extraordinary
+                    together.
+                </p>
+                <div class="cta-button-group">
+                    <a href="/contact" class="btn-magnetic">Let’s Connect</a>
+                    <a href="/portfolio" class="btn-outline-premium">View Our Work</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Engagement Models Section (Full Content) -->
+        <section class="py-24 px-6 md:px-16 lg:px-24 bg-brand-bg/50">
+            <div class="max-w-[1280px] mx-auto">
+                <div class="flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
+
+                    <!-- Left Column: Sticky Header -->
+                    <div class="w-full lg:w-5/12 lg:sticky lg:top-32 flex flex-col gap-8 relative z-0">
+                        <div id="header-area">
+                            <div class="inline-flex items-center gap-3 mb-6 reveal">
+                                <div
+                                    class="w-12 h-12 rounded-2xl bg-brand text-white flex items-center justify-center shadow-lg">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                    </svg>
+                                </div>
+                                <span class="text-brand font-black uppercase tracking-widest text-sm">Engagement</span>
+                            </div>
+                            <h2
+                                class="reveal text-4xl lg:text-5xl font-black text-brand-text tracking-tight leading-[1.15] mb-8">
+                                Business Friendly <br /> <span class="text-brand">Engagement Models</span>
+                            </h2>
+                            <p class="reveal text-lg text-brand-muted leading-relaxed max-w-md">
+                                Softnoesis offers flexible engagement models designed to match your project scope,
+                                timeline, and business requirements.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Stacking Models -->
+                    <div class="w-full lg:w-7/12 flex flex-col gap-10 pb-32" id="models-list">
+
+                        <!-- Card 1: Fixed Price Model -->
+                        <div class="stack-card bg-white rounded-[40px] p-10 lg:p-14 border border-brand-border/30">
+                            <div class="flex items-center gap-4 mb-8">
+                                <div
+                                    class="w-14 h-14 rounded-2xl bg-brand/5 text-brand flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                                    </svg>
+                                </div>
+                                <h3 class="text-2xl lg:text-3xl font-black text-brand-text">Fixed Price Model</h3>
+                            </div>
+                            <p class="text-brand-muted text-lg mb-8 font-medium">Best suited for projects with clearly
+                                defined requirements and deliverables.</p>
+                            <ul class="space-y-4">
+                                <li class="benefit-item flex gap-4 text-brand-text font-bold leading-tight items-start">
+                                    <svg class="w-5 h-5 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                        stroke-width="3">
+                                        <path d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    Scope, timeline, and cost defined upfront
+                                </li>
+                                <li class="benefit-item flex gap-4 text-brand-text font-bold leading-tight items-start">
+                                    <svg class="w-5 h-5 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                        stroke-width="3">
+                                        <path d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    Predictable budget with no surprises
+                                </li>
+                                <li class="benefit-item flex gap-4 text-brand-text font-bold leading-tight items-start">
+                                    <svg class="w-5 h-5 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                        stroke-width="3">
+                                        <path d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    Milestone-based execution and delivery
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Card 2: Dedicated Expert -->
+                        <div class="stack-card bg-brand-bg rounded-[40px] p-10 lg:p-14 border border-brand-border/30">
+                            <div class="flex items-center gap-4 mb-8">
+                                <div class="w-14 h-14 rounded-2xl bg-brand text-white flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                        <circle cx="9" cy="7" r="4" />
+                                    </svg>
+                                </div>
+                                <h3 class="text-2xl lg:text-3xl font-black text-brand-text">Dedicated Expert</h3>
+                            </div>
+                            <p class="text-brand-muted text-lg mb-8 font-medium">Ideal for ongoing projects, scaling
+                                teams, or long-term development needs.</p>
+                            <ul class="space-y-4">
+                                <li class="benefit-item flex gap-4 text-brand-text font-bold leading-tight items-start">
+                                    <svg class="w-5 h-5 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                        stroke-width="3">
+                                        <path d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    Developer working exclusively on your project
+                                </li>
+                                <li class="benefit-item flex gap-4 text-brand-text font-bold leading-tight items-start">
+                                    <svg class="w-5 h-5 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                        stroke-width="3">
+                                        <path d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    Flexible hiring (monthly or long-term)
+                                </li>
+                                <li class="benefit-item flex gap-4 text-brand-text font-bold leading-tight items-start">
+                                    <svg class="w-5 h-5 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                        stroke-width="3">
+                                        <path d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    Direct communication and total control
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Card 3: Time & Material -->
+                        <div class="stack-card bg-white rounded-[40px] p-10 lg:p-14 border border-brand-border/30">
+                            <div class="flex items-center gap-4 mb-8">
+                                <div
+                                    class="w-14 h-14 rounded-2xl bg-brand/5 text-brand flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M12 2v4M12 18v4" />
+                                        <path d="M4.93 4.93l2.83 2.83M2 12h4" />
+                                    </svg>
+                                </div>
+                                <h3 class="text-2xl lg:text-3xl font-black text-brand-text">Time & Material</h3>
+                            </div>
+                            <p class="text-brand-muted text-lg mb-8 font-medium">Best for projects with evolving
+                                requirements or undefined scope.</p>
+                            <ul class="space-y-4">
+                                <li class="benefit-item flex gap-4 text-brand-text font-bold leading-tight items-start">
+                                    <svg class="w-5 h-5 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                        stroke-width="3">
+                                        <path d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    Flexible scope adjustments based on needs
+                                </li>
+                                <li class="benefit-item flex gap-4 text-brand-text font-bold leading-tight items-start">
+                                    <svg class="w-5 h-5 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                        stroke-width="3">
+                                        <path d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    Pay based on actual time and effort
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section (Full Content) -->
+        <section class="py-24 px-6 md:px-16 lg:px-24 bg-white">
+            <div class="max-w-[1440px] mx-auto">
+                <div class="text-center max-w-4xl mx-auto mb-24">
+                    <h2
+                        class="text-4xl md:text-5xl lg:text-6xl font-black text-brand-text mb-8 tracking-tight leading-tight">
+                        Why Choose Softnoesis for <br />
+                        <span class="text-brand">WordPress CMS Development?</span>
+                    </h2>
+                    <p class="text-lg md:text-xl text-brand-muted leading-relaxed mb-8">
+                        Our experience in delivering custom WordPress solutions ensures better performance, flexibility,
+                        and long-term reliability.
+                    </p>
+                </div>
+
+                <div id="why-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 1. 12+ Years -->
+                    <div class="why-card">
+                        <div class="spotlight"></div>
+                        <div class="icon-container"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0" />
+                            </svg></div>
+                        <h3 class="card-title">12+ Years Expertise</h3>
+                        <p class="card-description">A decade of understanding what works and what fails in WordPress
+                            development.</p>
+                    </div>
+                    <!-- 2. Full-Stack -->
+                    <div class="why-card">
+                        <div class="spotlight"></div>
+                        <div class="icon-container"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                            </svg></div>
+                        <h3 class="card-title">Full-Stack Capabilities</h3>
+                        <p class="card-description">We handle both frontend and backend development for seamless project
+                            coordination.</p>
+                    </div>
+                    <!-- 3. Mobile Optimized -->
+                    <div class="why-card">
+                        <div class="spotlight"></div>
+                        <div class="icon-container"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg></div>
+                        <h3 class="card-title">Mobile-First Designs</h3>
+                        <p class="card-description">Websites that perform consistently across all devices for maximum
+                            accessibility.</p>
+                    </div>
+                    <!-- 4. Page Speed -->
+                    <div class="why-card">
+                        <div class="spotlight"></div>
+                        <div class="icon-container"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg></div>
+                        <h3 class="card-title">Speed Performance</h3>
+                        <p class="card-description">We prioritize speed during development so your website loads faster
+                            from day one.</p>
+                    </div>
+                    <!-- 5. SEO Friendly -->
+                    <div class="why-card">
+                        <div class="spotlight"></div>
+                        <div class="icon-container"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0" />
+                            </svg></div>
+                        <h3 class="card-title">SEO-Friendly Code</h3>
+                        <p class="card-description">Structured for better indexing using clean URLs and logical page
+                            hierarchy.</p>
+                    </div>
+                    <!-- 6. Industry Experience -->
+                    <div class="why-card">
+                        <div class="spotlight"></div>
+                        <div class="icon-container"><svg class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16" />
+                            </svg></div>
+                        <h3 class="card-title">Industry Expertise</h3>
+                        <p class="card-description">Worked across multiple sectors, understanding diverse business needs
+                            and goals.</p>
+                    </div>
+                </div>
+
+                <div class="mt-24 text-center">
+                    <a href="/contact" class="btn-brand">
+                        Book a Free Consultation
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Simple -->
+    <footer class="py-12 px-6 border-t border-[var(--ts-border)] bg-white text-center">
+        <p class="text-brand-muted text-sm font-medium">&copy; 2026 Softnoesis. All rights reserved.</p>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="main.js"></script>
+</body>
+
+</html>
